@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1f3f5">
+  <title>Алфавит и произношение · Polish Notes</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f1f3f5;
+      --panel: #ffffff;
+      --fg: #17202b;
+      --muted: #647083;
+      --line: #d7dce3;
+      --accent: #315e8b;
+      --accent-soft: #e8f0f8;
+      --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scrollbar-width: thin; scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--sans); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .layout {
+      max-width: 1340px; margin: 0 auto 0 0;
+      padding: calc(env(safe-area-inset-top, 0px) + 12px) max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px));
+      display: grid; grid-template-columns: 220px minmax(0, 1fr);
+      gap: 56px; align-items: start;
+    }
+    .menu {
+      position: sticky; top: calc(env(safe-area-inset-top, 0px) + 72px);
+      margin-top: 85px; display: grid; gap: 2px;
+      max-height: calc(100dvh - 92px); overflow-y: auto;
+      font-size: 14px; line-height: 1.4;
+    }
+    .menu-title { font-size: 17px; font-weight: 700; padding: 5px 10px 12px; letter-spacing: -.3px; }
+    .menu-topic { padding: 15px 10px 5px; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+    .menu a {
+      display: block; padding: 9px 10px; border-left: 2px solid var(--line);
+      color: var(--muted); text-decoration: none; transition: background .12s, color .12s;
+    }
+    .menu a:hover { color: var(--fg); background: rgba(255,255,255,.55); }
+    .menu a.active { color: var(--fg); font-weight: 700; border-left-color: var(--accent); background: rgba(255,255,255,.8); }
+    .menu .back-to-tech { margin-top: 20px; font-size: 13px; }
+    .wrap { display: grid; gap: 32px; min-width: 0; max-width: 990px; }
+    .page-header { min-height: 60px; display: flex; flex-direction: column; justify-content: center; padding-top: 2px; }
+    .page-header h1 { font-size: 21px; line-height: 1.15; margin: 0 0 4px; letter-spacing: -.35px; }
+    .page-header h1 a { color: var(--fg); text-decoration: none; }
+    .page-header p { color: var(--muted); margin: 0; font-size: 12px; line-height: 1.4; }
+    .page { display: grid; gap: 22px; min-width: 0; }
+    .eyebrow { font: 600 12px/1.4 var(--mono); color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
+    h2 { font-size: clamp(26px, 3.8vw, 37px); line-height: 1.18; letter-spacing: -.9px; margin: 6px 0 8px; }
+    h3 { font-size: 20px; line-height: 1.4; color: var(--accent); margin: 0 0 10px; }
+    p { margin: 0 0 12px; }
+    .lead { color: var(--muted); max-width: 70ch; line-height: 1.6; margin-bottom: 0; }
+    .rule { height: 1px; background: var(--line); margin: 0; }
+    .note-card { padding: 24px 28px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+    .note-card p:last-child { margin-bottom: 0; }
+    .placeholder { border: 1px dashed #b6c0cd; background: #e9edf1; border-radius: 7px; color: #647083; padding: 16px 18px; font-size: 14px; }
+    .placeholder strong { color: #3c4655; }
+    .document-info { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); }
+    .pill { font: 600 11px/1.2 var(--mono); border: 1px solid #c8d8e6; border-radius: 4px; padding: 5px 7px; color: var(--accent); background: var(--accent-soft); }
+    .tile-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 12px; }
+    .tile { display: block; padding: 20px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; color: var(--fg); text-decoration: none; }
+    .tile:hover { border-color: var(--accent); }
+    .tile strong { display: block; margin: 8px 0 3px; font-size: 17px; }
+    .tile small { color: var(--muted); line-height: 1.5; display: block; }
+    .pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 8px; }
+    .pager a { text-decoration: none; padding: 9px 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; color: var(--fg); font-weight: 600; font-size: 13px; }
+    .pager a:hover { border-color: var(--accent); }
+    .pager span { color: var(--muted); font-size: 12px; }
+    .burger, .desktop-nav-toggle { background: var(--panel); color: var(--fg); border: 1px solid var(--line); width: 44px; height: 44px; border-radius: 6px; cursor: pointer; }
+    .desktop-nav-toggle { position: fixed; z-index: 31; top: calc(env(safe-area-inset-top,0px) + 12px); left: max(12px,env(safe-area-inset-left,0px)); font-size: 18px; }
+    .burger { display: none; }
+    .backdrop { position: fixed; inset: 0; z-index: 29; background: rgba(12,21,34,.43); }
+    @media (min-width:1001px) {
+      .layout.nav-collapsed { grid-template-columns: minmax(0,1fr); }
+      .layout.nav-collapsed .menu { display: none; }
+    }
+    @media (max-width:1180px) { .layout { grid-template-columns: 190px minmax(0,1fr); gap: 44px; } }
+    @media (max-width:1000px) {
+      .desktop-nav-toggle { display: none; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: calc(env(safe-area-inset-top,0px) + 12px); }
+      .wrap { grid-column:1; grid-row:1; }
+      .page-header { padding-left: 54px; }
+      .burger { display: block; position: fixed; z-index: 32; top: calc(env(safe-area-inset-top,0px) + 12px); left: calc(env(safe-area-inset-left,0px) + 12px); font-size: 22px; line-height: 1; }
+      .menu {
+        position: fixed; z-index: 30; top: 0; bottom: 0; left: 0; margin-top: 0; max-height: none;
+        width: min(320px,86vw); align-content: start; overflow-y: auto;
+        padding: calc(env(safe-area-inset-top,0px) + 74px) 12px 24px calc(env(safe-area-inset-left,0px) + 12px);
+        background: var(--bg); border-right: 1px solid var(--line);
+        transform: translateX(-105%); visibility: hidden; transition: transform .18s ease, visibility .18s;
+      }
+      .menu.open { transform: none; visibility: visible; }
+      .menu a { min-height: 44px; display: flex; align-items: center; }
+    }
+    @media (max-width:600px) {
+      .layout { padding-left: 14px; padding-right: 14px; padding-bottom: 32px; }
+      .wrap { gap: 25px; }
+      .page { gap: 16px; }
+      h2 { font-size: 28px; }
+      .page-header h1 { font-size: 19px; }
+      .note-card { padding: 18px; }
+      .pager { align-items: stretch; }
+      .pager a { flex: 0 1 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) { .menu { transition: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <button type="button" class="desktop-nav-toggle" id="desktop-nav-toggle" aria-label="Скрыть левое меню" title="Скрыть левое меню" aria-controls="menu" aria-expanded="true">◀</button>
+  <button type="button" class="burger" id="burger" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false">☰</button>
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <div class="layout" id="layout">
+    <nav class="menu" id="menu" aria-label="Темы польского языка">
+      <div class="menu-title">Polish Notes</div>
+      <a href="?page=home" data-page="home">Содержание</a>
+      <div class="menu-topic">A1 · Основы</div>
+      <a href="?page=alphabet" data-page="alphabet">01. Алфавит и произношение</a>
+      <a class="back-to-tech" href="../">← К Tech Notes</a>
+    </nav>
+
+    <main class="wrap" id="main">
+      <header class="page-header">
+        <h1><a href="./">Polish Notes</a></h1>
+        <p>Личный конспект по польскому языку · A1 → A2</p>
+      </header>
+
+      <section class="page" id="page-home" data-doc-page="home" hidden>
+        <div>
+          <div class="eyebrow">Содержание</div>
+          <h2>Польский язык</h2>
+          <p class="lead">Темы собраны в отдельных страницах, как в Tech Notes. По мере занятий здесь будут появляться объяснения, примеры и упражнения.</p>
+        </div>
+        <div class="rule"></div>
+        <div class="tile-grid">
+          <a class="tile" href="?page=alphabet" data-page="alphabet">
+            <span class="pill">A1 · 01</span>
+            <strong>Алфавит и произношение</strong>
+            <small>Первая тема · шаблон для будущего конспекта</small>
+          </a>
+        </div>
+      </section>
+
+      <article class="page" id="page-alphabet" data-doc-page="alphabet" hidden>
+        <header>
+          <div class="document-info"><span class="pill">A1</span><span>Тема 01</span><span>·</span><span>Основы</span></div>
+          <h2>Алфавит и произношение</h2>
+          <p class="lead">Шаблон первой темы. Материалы, таблицы и упражнения добавим позже.</p>
+        </header>
+        <div class="rule"></div>
+        <section class="note-card" id="alphabet">
+          <h3>Алфавит</h3>
+          <div class="placeholder"><strong>Место для конспекта.</strong> Здесь появятся буквы, правила чтения и примеры после того, как ты пришлёшь материал.</div>
+        </section>
+        <section class="note-card" id="pronunciation">
+          <h3>Произношение</h3>
+          <div class="placeholder"><strong>Место для конспекта.</strong> Сюда добавим звуки, трудные сочетания и объяснения произношения.</div>
+        </section>
+        <nav class="pager" aria-label="Навигация по темам">
+          <a href="?page=home" data-page="home">← Содержание</a>
+          <span>01 / 01</span>
+        </nav>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const knownPages = new Set(["home", "alphabet"]);
+      const menu = document.getElementById("menu");
+      const burger = document.getElementById("burger");
+      const backdrop = document.getElementById("backdrop");
+      const layout = document.getElementById("layout");
+      const desktopToggle = document.getElementById("desktop-nav-toggle");
+
+      function closeMobileMenu() {
+        menu.classList.remove("open");
+        backdrop.hidden = true;
+        burger.setAttribute("aria-expanded", "false");
+        burger.setAttribute("aria-label", "Открыть меню");
+      }
+      function openMobileMenu() {
+        menu.classList.add("open");
+        backdrop.hidden = false;
+        burger.setAttribute("aria-expanded", "true");
+        burger.setAttribute("aria-label", "Закрыть меню");
+      }
+      burger.addEventListener("click", () => menu.classList.contains("open") ? closeMobileMenu() : openMobileMenu());
+      backdrop.addEventListener("click", closeMobileMenu);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") { closeMobileMenu(); burger.blur(); }
+      });
+      desktopToggle.addEventListener("click", () => {
+        const collapsed = layout.classList.toggle("nav-collapsed");
+        desktopToggle.setAttribute("aria-expanded", String(!collapsed));
+        desktopToggle.setAttribute("aria-label", collapsed ? "Показать левое меню" : "Скрыть левое меню");
+        desktopToggle.textContent = collapsed ? "▶" : "◀";
+      });
+
+      function render() {
+        const query = new URLSearchParams(location.search).get("page") || "alphabet";
+        const selected = knownPages.has(query) ? query : "alphabet";
+        document.querySelectorAll("[data-doc-page]").forEach((el) => { el.hidden = el.dataset.docPage !== selected; });
+        document.querySelectorAll("#menu [data-page]").forEach((el) => {
+          const active = el.dataset.page === selected;
+          el.classList.toggle("active", active);
+          if (active) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current");
+        });
+        document.title = (selected === "alphabet" ? "Алфавит и произношение" : "Содержание") + " · Polish Notes";
+        closeMobileMenu();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest("a[data-page]");
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        const url = new URL(link.href, location.href);
+        if (url.pathname !== location.pathname) return;
+        event.preventDefault();
+        if (url.href !== location.href) history.pushState(null, "", url);
+        render();
+      });
+      window.addEventListener("popstate", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
