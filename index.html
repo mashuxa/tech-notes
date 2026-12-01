@@ -287,6 +287,7 @@ pre { margin: 0; padding: 14px; background: var(--panel); border: 1px solid var(
 <div class="backdrop" id="backdrop" hidden></div>
 <div class="layout">
 <nav class="menu" id="menu" aria-label="Темы">
+  <div class="menu-topic"><a href="?page=notes" data-doc-nav>Notes</a></div>
   <div class="menu-topic"><a href="?page=event-loop" data-doc-nav>Event Loop</a></div>
   <a href="?page=event-loop#loop" data-doc-nav>Один виток цикла</a>
   <a href="?page=event-loop#between" data-doc-nav>Циклы между кадрами</a>
@@ -351,6 +352,7 @@ pre { margin: 0; padding: 14px; background: var(--panel); border: 1px solid var(
     <h2 class="home-title" id="topics-title">Разделы документации</h2>
     <p class="lead">Выбери тему или раздел в оглавлении.</p>
     <div class="tile-grid">
+      <a class="topic-tile" href="?page=notes" data-doc-nav><strong>Notes</strong></a>
       <a class="topic-tile" href="?page=event-loop" data-doc-nav><strong>Event Loop</strong><small>Задачи, микрозадачи, кадры, Web APIs</small></a>
       <a class="topic-tile" href="?page=react" data-doc-nav><strong>React</strong><small>Scheduler, Render, Commit, React 18–19</small></a>
       <a class="topic-tile" href="?page=nextjs" data-doc-nav><strong>Next.js</strong><small>Рендеринг и новые возможности</small></a>
@@ -359,6 +361,22 @@ pre { margin: 0; padding: 14px; background: var(--panel); border: 1px solid var(
       <a class="topic-tile" href="?page=interview" data-doc-nav><strong>Топ-100 вопросов</strong><small>Frontend: JavaScript, React, Next.js</small></a>
       <a class="topic-tile" href="?page=fullstack" data-doc-nav><strong>Топ-100 fullstack</strong><small>Node.js, PostgreSQL, API, системный дизайн</small></a>
     </div>
+  </section>
+  <div class="part" style="margin-top:0">Notes</div>
+  <section id="notes-links" class="note">
+    <ul>
+      <li><a href="https://academy.claude.com/courses" target="_blank" rel="noopener noreferrer" style="color:var(--macro)">Claude Academy — Courses</a></li>
+      <li><a href="https://academy.claude.com/courses/claude-platform-101" target="_blank" rel="noopener noreferrer" style="color:var(--macro)">Claude Platform 101</a></li>
+      <li><a href="https://academy.claude.com/courses/building-with-the-claude-api" target="_blank" rel="noopener noreferrer" style="color:var(--macro)">Building with the Claude API</a></li>
+      <li><a href="https://academy.claude.com/courses/introduction-to-model-context-protocol" target="_blank" rel="noopener noreferrer" style="color:var(--macro)">Introduction to Model Context Protocol</a></li>
+      <li><a href="https://academy.claude.com/courses/model-context-protocol-advanced-topics" target="_blank" rel="noopener noreferrer" style="color:var(--macro)">Model Context Protocol: Advanced Topics</a></li>
+      <li><a href="https://academy.claude.com/courses/tool-use-with-the-messages-api" target="_blank" rel="noopener noreferrer" style="color:var(--macro)">Tool Use with the Messages API</a></li>
+      <li><a href="https://academy.claude.com/courses/introduction-to-subagents" target="_blank" rel="noopener noreferrer" style="color:var(--macro)">Introduction to Subagents</a></li>
+      <li><a href="https://academy.claude.com/courses/introduction-to-agent-skills" target="_blank" rel="noopener noreferrer" style="color:var(--macro)">Introduction to Agent Skills</a></li>
+      <li><a href="https://academy.claude.com/courses/introduction-to-evals" target="_blank" rel="noopener noreferrer" style="color:var(--macro)">Introduction to Evals</a></li>
+      <li><a href="https://academy.claude.com/courses/claude-code-in-action" target="_blank" rel="noopener noreferrer" style="color:var(--macro)">Claude Code in Action</a></li>
+      <li><a href="https://academy.claude.com/products/code" target="_blank" rel="noopener noreferrer" style="color:var(--macro)">Claude Code — Courses</a></li>
+    </ul>
   </section>
   <div class="part" style="margin-top:0">Event Loop<small class="part-subtitle">Браузерный</small></div>
 
@@ -2573,7 +2591,7 @@ backdrop.addEventListener("click", () => toggleMenu(false));
 document.addEventListener("keydown", (event) => { if (event.key === "Escape") toggleMenu(false); });
 
 /* Document router: topic tiles open a page; sidebar links open a section on that page. */
-const documentationPages = [{"slug":"event-loop","title":"Event Loop"},{"slug":"react","title":"React"},{"slug":"nextjs","title":"Next.js"},{"slug":"javascript","title":"JavaScript"},{"slug":"architecture","title":"Архитектура"},{"slug":"interview","title":"Топ-100 вопросов"},{"slug":"fullstack","title":"Топ-100 fullstack"}];
+const documentationPages = [{"slug":"notes","title":"Notes"},{"slug":"event-loop","title":"Event Loop"},{"slug":"react","title":"React"},{"slug":"nextjs","title":"Next.js"},{"slug":"javascript","title":"JavaScript"},{"slug":"architecture","title":"Архитектура"},{"slug":"interview","title":"Топ-100 вопросов"},{"slug":"fullstack","title":"Топ-100 fullstack"}];
 const docWrap = document.querySelector(".wrap");
 const topicHome = document.getElementById("topic-home");
 const menuLinks = [...document.querySelectorAll("#menu > a")];
